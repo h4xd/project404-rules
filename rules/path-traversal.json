@@ -1,0 +1,39 @@
+{
+  "id": "path-traversal",
+  "version": 1,
+  "release_notes": "Initial version.",
+  "content": {
+    "name": "Path traversal / LFI probe",
+    "description": "Directory traversal or local-file-inclusion patterns in the request path.",
+    "event_source": "http_access",
+    "match": [
+      {
+        "field": "path",
+        "op": "regex",
+        "value": "(\\.\\./|\\.\\.%2f|/etc/passwd|/proc/self/environ|boot\\.ini)"
+      }
+    ],
+    "severity": "high",
+    "ttl": "1h",
+    "tags": [
+      "path-traversal",
+      "lfi",
+      "http"
+    ],
+    "references": [
+      {
+        "type": "attack",
+        "id": "T1190",
+        "url": "https://attack.mitre.org/techniques/T1190/"
+      },
+      {
+        "type": "cwe",
+        "id": "CWE-22"
+      },
+      {
+        "type": "other",
+        "url": "https://owasp.org/www-community/attacks/Path_Traversal"
+      }
+    ]
+  }
+}

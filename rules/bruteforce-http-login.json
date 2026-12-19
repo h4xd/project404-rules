@@ -1,0 +1,44 @@
+{
+  "id": "bruteforce-http-login",
+  "version": 1,
+  "release_notes": "Initial version.",
+  "content": {
+    "name": "HTTP login brute force",
+    "description": "Repeated failed logins from one source IP against common login paths.",
+    "event_source": "http_access",
+    "match": [
+      {
+        "field": "path",
+        "op": "regex",
+        "value": "^/(login|wp-login\\.php|admin|signin)"
+      },
+      {
+        "field": "status",
+        "op": "in",
+        "value": [
+          401,
+          403
+        ]
+      }
+    ],
+    "threshold": {
+      "count": 10,
+      "window": "60s",
+      "group_by": "src_ip"
+    },
+    "severity": "high",
+    "ttl": "30m",
+    "tags": [
+      "brute-force",
+      "http",
+      "auth"
+    ],
+    "references": [
+      {
+        "type": "attack",
+        "id": "T1110",
+        "url": "https://attack.mitre.org/techniques/T1110/"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "canary-hit",
+  "version": 1,
+  "release_notes": "Initial version.",
+  "content": {
+    "name": "Canary path hit",
+    "description": "A request touched a canary path no legitimate user should visit. Near-certain malicious reconnaissance. Populate canary_paths with your decoy routes.",
+    "event_source": "http_access",
+    "match": [
+      {
+        "field": "path",
+        "op": "in_set",
+        "value": "canary_paths"
+      }
+    ],
+    "severity": "critical",
+    "recommended_action": "block",
+    "ttl": "24h",
+    "tags": [
+      "canary",
+      "recon",
+      "deception"
+    ],
+    "references": [
+      {
+        "type": "attack",
+        "id": "T1595",
+        "url": "https://attack.mitre.org/techniques/T1595/"
+      }
+    ]
+  }
+}

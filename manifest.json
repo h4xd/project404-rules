@@ -1,0 +1,224 @@
+{
+  "schema": "p404.rules/1",
+  "version": "v0.2.0",
+  "generated_at": "2026-12-19T21:45:25.970133Z",
+  "rules": [
+    {
+      "id": "bruteforce-http-login",
+      "catalog": "community",
+      "version": 1,
+      "content": {
+        "name": "HTTP login brute force",
+        "description": "Repeated failed logins from one source IP against common login paths.",
+        "event_source": "http_access",
+        "match": [
+          {
+            "field": "path",
+            "op": "regex",
+            "value": "^/(login|wp-login\\.php|admin|signin)"
+          },
+          {
+            "field": "status",
+            "op": "in",
+            "value": [
+              401,
+              403
+            ]
+          }
+        ],
+        "threshold": {
+          "count": 10,
+          "window": "60s",
+          "group_by": "src_ip"
+        },
+        "severity": "high",
+        "ttl": "30m",
+        "tags": [
+          "brute-force",
+          "http",
+          "auth"
+        ],
+        "references": [
+          {
+            "type": "attack",
+            "id": "T1110",
+            "url": "https://attack.mitre.org/techniques/T1110/"
+          }
+        ]
+      },
+      "release_notes": "Initial version.",
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "canary-hit",
+      "catalog": "community",
+      "version": 1,
+      "content": {
+        "name": "Canary path hit",
+        "description": "A request touched a canary path no legitimate user should visit. Near-certain malicious reconnaissance. Populate canary_paths with your decoy routes.",
+        "event_source": "http_access",
+        "match": [
+          {
+            "field": "path",
+            "op": "in_set",
+            "value": "canary_paths"
+          }
+        ],
+        "severity": "critical",
+        "recommended_action": "block",
+        "ttl": "24h",
+        "tags": [
+          "canary",
+          "recon",
+          "deception"
+        ],
+        "references": [
+          {
+            "type": "attack",
+            "id": "T1595",
+            "url": "https://attack.mitre.org/techniques/T1595/"
+          }
+        ]
+      },
+      "release_notes": "Initial version.",
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "ioc-known-bad-ip",
+      "catalog": "community",
+      "version": 1,
+      "content": {
+        "name": "Known-bad source IP",
+        "description": "Source IP matches the ioc_ips set (exact IPs or CIDRs). Populate the set from community blocklists or your own findings.",
+        "event_source": "any",
+        "match": [
+          {
+            "field": "src_ip",
+            "op": "in_set",
+            "value": "ioc_ips"
+          }
+        ],
+        "severity": "critical",
+        "recommended_action": "block",
+        "ttl": "24h",
+        "tags": [
+          "ioc",
+          "blocklist"
+        ],
+        "references": [
+          {
+            "type": "attack",
+            "id": "TA0001",
+            "url": "https://attack.mitre.org/tactics/TA0001/"
+          }
+        ]
+      },
+      "release_notes": "Initial version.",
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "path-traversal",
+      "catalog": "community",
+      "version": 1,
+      "content": {
+        "name": "Path traversal / LFI probe",
+        "description": "Directory traversal or local-file-inclusion patterns in the request path.",
+        "event_source": "http_access",
+        "match": [
+          {
+            "field": "path",
+            "op": "regex",
+            "value": "(\\.\\./|\\.\\.%2f|/etc/passwd|/proc/self/environ|boot\\.ini)"
+          }
+        ],
+        "severity": "high",
+        "ttl": "1h",
+        "tags": [
+          "path-traversal",
+          "lfi",
+          "http"
+        ],
+        "references": [
+          {
+            "type": "attack",
+            "id": "T1190",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "type": "cwe",
+            "id": "CWE-22"
+          },
+          {
+            "type": "other",
+            "url": "https://owasp.org/www-community/attacks/Path_Traversal"
+          }
+        ]
+      },
+      "release_notes": "Initial version.",
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "sqli-probe",
+      "catalog": "community",
+      "version": 1,
+      "content": {
+        "name": "SQL injection probe",
+        "description": "Common SQL injection patterns in the request path or query string.",
+        "event_source": "http_access",
+        "match": [
+          {
+            "field": "path",
+            "op": "regex",
+            "value": "(?i)(union(\\s|\\+|%20)+select|or(\\s|\\+|%20)+1=1|sleep\\(|benchmark\\(|information_schema|' or '|\\bor\\b.+--)"
+          }
+        ],
+        "severity": "high",
+        "ttl": "1h",
+        "tags": [
+          "sqli",
+          "injection",
+          "http"
+        ],
+        "references": [
+          {
+            "type": "attack",
+            "id": "T1190",
+            "url": "https://attack.mitre.org/techniques/T1190/"
+          },
+          {
+            "type": "cwe",
+            "id": "CWE-89"
+          },
+          {
+            "type": "other",
+            "url": "https://owasp.org/www-community/attacks/SQL_Injection"
+          }
+        ]
+      },
+      "release_notes": "Initial version.",
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    }
+  ],
+  "sets": [
+    {
+      "name": "canary_paths",
+      "kind": "canary",
+      "members": [
+        "/.git/config",
+        "/.env",
+        "/actuator/env",
+        "/wp-admin/setup-config.php"
+      ]
+    },
+    {
+      "name": "ioc_ips",
+      "kind": "ioc",
+      "members": []
+    }
+  ]
+}

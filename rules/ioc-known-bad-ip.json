@@ -1,0 +1,31 @@
+{
+  "id": "ioc-known-bad-ip",
+  "version": 1,
+  "release_notes": "Initial version.",
+  "content": {
+    "name": "Known-bad source IP",
+    "description": "Source IP matches the ioc_ips set (exact IPs or CIDRs). Populate the set from community blocklists or your own findings.",
+    "event_source": "any",
+    "match": [
+      {
+        "field": "src_ip",
+        "op": "in_set",
+        "value": "ioc_ips"
+      }
+    ],
+    "severity": "critical",
+    "recommended_action": "block",
+    "ttl": "24h",
+    "tags": [
+      "ioc",
+      "blocklist"
+    ],
+    "references": [
+      {
+        "type": "attack",
+        "id": "TA0001",
+        "url": "https://attack.mitre.org/tactics/TA0001/"
+      }
+    ]
+  }
+}
