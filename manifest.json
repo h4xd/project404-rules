@@ -1,7 +1,7 @@
 {
   "schema": "p404.rules/1",
-  "version": "v0.2.0",
-  "generated_at": "2026-12-19T21:45:25.970133Z",
+  "version": "v0.3.0",
+  "generated_at": "2026-12-20T03:16:07.144309Z",
   "rules": [
     {
       "id": "bruteforce-http-login",
@@ -154,6 +154,52 @@
           {
             "type": "other",
             "url": "https://owasp.org/www-community/attacks/Path_Traversal"
+          }
+        ]
+      },
+      "release_notes": "Initial version.",
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "pentest-user-agent",
+      "catalog": "community",
+      "version": 1,
+      "content": {
+        "name": "Pentest tool user agent",
+        "description": "The request's user agent names an offensive security tool: directory brute-forcers (gobuster, feroxbuster, ffuf), vulnerability scanners (nikto, nuclei, wpscan) and exploitation tools (sqlmap). These tools are rarely run against a site by anyone but an attacker or a hired tester. Tools can send any user agent, so this catches default settings only. Fires once per source IP per 10 minutes.",
+        "event_source": "http_access",
+        "match": [
+          {
+            "field": "user_agent",
+            "op": "regex",
+            "value": "(?i)(gobuster|feroxbuster|dirbuster|fuzz faster u fool|wfuzz|nikto|sqlmap|nmap scripting engine|masscan|zgrab|nuclei|whatweb|wpscan|joomscan|\\(hydra\\)|acunetix|netsparker|nessus|openvas|w3af|arachni|skipfish|commix|xsstrike|dalfox|jaeles)"
+          }
+        ],
+        "threshold": {
+          "count": 1,
+          "window": "10m",
+          "group_by": "src_ip"
+        },
+        "severity": "high",
+        "recommended_action": "block",
+        "ttl": "24h",
+        "tags": [
+          "recon",
+          "scanner",
+          "user-agent",
+          "http"
+        ],
+        "references": [
+          {
+            "type": "attack",
+            "id": "T1595.002",
+            "url": "https://attack.mitre.org/techniques/T1595/002/"
+          },
+          {
+            "type": "attack",
+            "id": "T1595.003",
+            "url": "https://attack.mitre.org/techniques/T1595/003/"
           }
         ]
       },
