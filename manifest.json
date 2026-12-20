@@ -1,7 +1,7 @@
 {
   "schema": "p404.rules/1",
-  "version": "v0.3.0",
-  "generated_at": "2026-12-20T03:16:07.144309Z",
+  "version": "v0.4.0",
+  "generated_at": "2026-12-20T03:48:36.368009Z",
   "rules": [
     {
       "id": "bruteforce-http-login",
@@ -78,6 +78,46 @@
             "type": "attack",
             "id": "T1595",
             "url": "https://attack.mitre.org/techniques/T1595/"
+          }
+        ]
+      },
+      "release_notes": "Initial version.",
+      "created_at": "0001-01-01T00:00:00Z",
+      "updated_at": "0001-01-01T00:00:00Z"
+    },
+    {
+      "id": "http-404-burst",
+      "catalog": "community",
+      "version": 1,
+      "content": {
+        "name": "Burst of 404s",
+        "description": "One source asked for 30 pages that don't exist within a minute: typical of directory brute-forcing and vulnerability scanning. Rate limited rather than blocked, because a broken link on a busy page or a misconfigured client can do the same: real visitors are slowed for a while, scanners grind to a crawl.",
+        "event_source": "http_access",
+        "match": [
+          {
+            "field": "status",
+            "op": "equals",
+            "value": 404
+          }
+        ],
+        "threshold": {
+          "count": 30,
+          "window": "60s",
+          "group_by": "src_ip"
+        },
+        "severity": "medium",
+        "recommended_action": "rate_limit",
+        "ttl": "15m",
+        "tags": [
+          "recon",
+          "scanner",
+          "http"
+        ],
+        "references": [
+          {
+            "type": "attack",
+            "id": "T1595.003",
+            "url": "https://attack.mitre.org/techniques/T1595/003/"
           }
         ]
       },
