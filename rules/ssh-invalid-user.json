@@ -1,0 +1,43 @@
+{
+  "id": "ssh-invalid-user",
+  "version": 1,
+  "release_notes": "Initial version.",
+  "content": {
+    "name": "SSH logins as unknown users",
+    "description": "One source tried 5 accounts that don't exist on this server within 10 minutes (admin, oracle, ubnt, test...): a scanner working through a username list. Catches it on servers that only allow keys too, where no password is ever tried.",
+    "event_source": "auth",
+    "match": [
+      {
+        "field": "service",
+        "op": "equals",
+        "value": "sshd"
+      },
+      {
+        "field": "outcome",
+        "op": "equals",
+        "value": "invalid_user"
+      }
+    ],
+    "threshold": {
+      "count": 5,
+      "window": "10m",
+      "group_by": "src_ip"
+    },
+    "severity": "high",
+    "recommended_action": "block",
+    "ttl": "1h",
+    "tags": [
+      "bruteforce",
+      "scanner",
+      "ssh",
+      "auth"
+    ],
+    "references": [
+      {
+        "type": "attack",
+        "id": "T1110.003",
+        "url": "https://attack.mitre.org/techniques/T1110/003/"
+      }
+    ]
+  }
+}

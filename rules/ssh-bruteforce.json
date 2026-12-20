@@ -1,0 +1,42 @@
+{
+  "id": "ssh-bruteforce",
+  "version": 1,
+  "release_notes": "Initial version.",
+  "content": {
+    "name": "SSH password brute force",
+    "description": "One source failed to log in over SSH 5 times within 10 minutes: password guessing. Counts sshd's \"Failed password\" (and other failed method) lines, once per attempt. A person mistyping a password rarely gets to 5; put the addresses you manage servers from on the never-block list anyway.",
+    "event_source": "auth",
+    "match": [
+      {
+        "field": "service",
+        "op": "equals",
+        "value": "sshd"
+      },
+      {
+        "field": "outcome",
+        "op": "equals",
+        "value": "failed"
+      }
+    ],
+    "threshold": {
+      "count": 5,
+      "window": "10m",
+      "group_by": "src_ip"
+    },
+    "severity": "high",
+    "recommended_action": "block",
+    "ttl": "1h",
+    "tags": [
+      "bruteforce",
+      "ssh",
+      "auth"
+    ],
+    "references": [
+      {
+        "type": "attack",
+        "id": "T1110.001",
+        "url": "https://attack.mitre.org/techniques/T1110/001/"
+      }
+    ]
+  }
+}
